@@ -3,7 +3,7 @@ cask "macup" do
   version "6.0.0"
 
   on_macos do
-    sha256 "23a083f0c9a152ce69a9a39c469532a70f53da7e31138cfbf8fd80c09610bb90"
+    sha256 "1f48b2ad83bd3495187946331a9780489e5858a50dc88207220b83e8a4c5f31b"
     url "https://github.com/HMarzban/macup/releases/download/v#{version}/macup-v#{version}-darwin-all.tar.gz"
   end
 
@@ -23,7 +23,7 @@ cask "macup" do
 
   postflight_steps do
     on_macos do
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/macup"]
+      run "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "{{staged_path}}/macup"]
     end
   end
 
